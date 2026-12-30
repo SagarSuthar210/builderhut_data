@@ -1,0 +1,6 @@
+{
+  "url": "https://gisprod.rajasthan.gov.in/dynamicquery/rest/services/TownPlanning/TownPlanning_Nawalgarh/MapServer/20",
+  "token_service": "dynamicquery",
+  "layer_name": "Landuse",
+  "where": "1=1"
+}

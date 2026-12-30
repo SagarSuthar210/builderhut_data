@@ -1,0 +1,648 @@
+{
+  "projects": [
+    {
+      "id": "jpr_metro_phase2",
+      "name": "Jaipur Metro Phase-2 (Orange Line Corridor)",
+      "agency": "RMRCL / Govt. of India (PIB)",
+      "sector": "Metro / Transit",
+      "city": "Jaipur",
+      "status": "Under Construction",
+      "lifecycle": "construction",
+      "cost_cr": 13037.66,
+      "timeline": "Approved Apr 2026 · Piling Jul 2026 · Target Sep 2031",
+      "summary": "41 km North-South corridor from Prahladpura to Todi Mod with 36 stations (elevated + underground near Jaipur Airport), aligned with Rajasthan TOD Policy (higher FAR within 800m).",
+      "citations": [
+        {
+          "label": "PIB Cabinet Approval",
+          "url": "https://pib.gov.in/"
+        },
+        {
+          "label": "JMRC / RMRCL",
+          "url": "https://transport.rajasthan.gov.in/jmrc"
+        },
+        {
+          "label": "SPPP Rajasthan Tenders",
+          "url": "https://sppp.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.8695,
+      "lng": 75.7995,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.8435,
+            26.7485
+          ],
+          [
+            75.841,
+            26.774
+          ],
+          [
+            75.8185,
+            26.809
+          ],
+          [
+            75.8115,
+            26.8245
+          ],
+          [
+            75.7955,
+            26.8515
+          ],
+          [
+            75.797,
+            26.8765
+          ],
+          [
+            75.7865,
+            26.9065
+          ],
+          [
+            75.793,
+            26.9235
+          ],
+          [
+            75.7825,
+            26.9495
+          ],
+          [
+            75.7755,
+            26.989
+          ],
+          [
+            75.7715,
+            27.022
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jpr_metro_sitapura_depot",
+      "name": "Jaipur Metro Phase-2 Sitapura Depot & Priority Stretch",
+      "agency": "RMRCL / JMRC",
+      "sector": "Metro / Transit",
+      "city": "Jaipur",
+      "status": "Under Construction",
+      "lifecycle": "construction",
+      "cost_cr": 921.0,
+      "timeline": "Piling commenced Jul 2026 · Priority 10.8 km Prahladpura-Pinjrapol",
+      "summary": "Sitapura Metro Depot and southern priority elevated package boosting Sitapura Industrial Area, Pratap Nagar, and Tonk Road TOD zone.",
+      "citations": [
+        {
+          "label": "PIB Press Release",
+          "url": "https://pib.gov.in/"
+        },
+        {
+          "label": "JMRC Official",
+          "url": "https://transport.rajasthan.gov.in/jmrc"
+        }
+      ],
+      "lat": 26.774,
+      "lng": 75.841,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.841,
+          26.774
+        ]
+      }
+    },
+    {
+      "id": "jpr_sanganer_elevated",
+      "name": "Sanganer Elevated Road (Flyover to Malpura Gate)",
+      "agency": "JDA Jaipur",
+      "sector": "Elevated Road / Flyover",
+      "city": "Jaipur",
+      "status": "Under Construction",
+      "lifecycle": "construction",
+      "cost_cr": 287.0,
+      "timeline": "Work commenced Mar 2026 · 30-month target",
+      "summary": "Major elevated corridor from Sanganer Flyover to Malpura Gate to decongest Tonk Road / Sanganer town bottleneck.",
+      "citations": [
+        {
+          "label": "JDA Jaipur Official",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        },
+        {
+          "label": "SPPP Tender Portal",
+          "url": "https://sppp.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.8185,
+      "lng": 75.7925,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.7955,
+            26.826
+          ],
+          [
+            75.7925,
+            26.8185
+          ],
+          [
+            75.788,
+            26.8095
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jpr_jhalana_elevated",
+      "name": "Jhalana Bypass Elevated Road (Aranya Bhavan – Jagatpura ROB)",
+      "agency": "JDA Jaipur",
+      "sector": "Elevated Road / Flyover",
+      "city": "Jaipur",
+      "status": "Approved",
+      "lifecycle": "construction",
+      "cost_cr": 560.0,
+      "timeline": "JDA Approved · ~4.4 km elevated corridor",
+      "summary": "4.4 km elevated corridor connecting Aranya Bhavan (JLN Marg / Jhalana) to Jagatpura ROB, improving Airport–Jagatpura–Malviya Nagar connectivity.",
+      "citations": [
+        {
+          "label": "JDA Town Planning",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        },
+        {
+          "label": "SPPP Rajasthan",
+          "url": "https://sppp.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.8495,
+      "lng": 75.833,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.8165,
+            26.8635
+          ],
+          [
+            75.833,
+            26.8495
+          ],
+          [
+            75.8515,
+            26.8355
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jpr_triveni_elevated",
+      "name": "Triveni Nagar – Gujjar Ki Thadi Elevated Road",
+      "agency": "JDA Jaipur",
+      "sector": "Elevated Road / Flyover",
+      "city": "Jaipur",
+      "status": "Approved",
+      "lifecycle": "construction",
+      "cost_cr": 251.0,
+      "timeline": "JDA Approved · Gopalpura Bypass corridor",
+      "summary": "Elevated link from Triveni Nagar ROB on Gopalpura Bypass toward Gujjar Ki Thadi to eliminate Gopalpura Bypass signal congestion.",
+      "citations": [
+        {
+          "label": "JDA Jaipur",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        },
+        {
+          "label": "SPPP Rajasthan",
+          "url": "https://sppp.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.8715,
+      "lng": 75.7745,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.7865,
+            26.8705
+          ],
+          [
+            75.7745,
+            26.8715
+          ],
+          [
+            75.7625,
+            26.8745
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jpr_northern_ring_road",
+      "name": "Jaipur Northern Ring Road (6-Lane Peripheral Expressway)",
+      "agency": "NHAI / JDA",
+      "sector": "Highway / Ring Road",
+      "city": "Jaipur",
+      "status": "DPR / Land Acquisition",
+      "lifecycle": "planned",
+      "cost_cr": 4500.0,
+      "timeline": "DPR & Land Acquisition in progress (~105 km alignment)",
+      "summary": "Proposed 6-lane Northern Ring Road connecting Agra Road to Ajmer Road via Delhi Road and Sikar Road, unlocking northern peri-urban land parcels.",
+      "citations": [
+        {
+          "label": "NHAI Projects",
+          "url": "https://nhai.gov.in/"
+        },
+        {
+          "label": "JDA Master Plan",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 27.015,
+      "lng": 75.765,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.955,
+            26.875
+          ],
+          [
+            75.92,
+            26.955
+          ],
+          [
+            75.835,
+            27.035
+          ],
+          [
+            75.745,
+            27.045
+          ],
+          [
+            75.635,
+            26.965
+          ],
+          [
+            75.595,
+            26.865
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jpr_southern_ring_road",
+      "name": "Jaipur Southern Ring Road (Operational Expressway)",
+      "agency": "NHAI / JDA",
+      "sector": "Highway / Ring Road",
+      "city": "Jaipur",
+      "status": "Operational",
+      "lifecycle": "operational",
+      "cost_cr": 2800.0,
+      "timeline": "Operational 6-lane logistics & urban bypass",
+      "summary": "Operational southern ring road connecting Ajmer Road (NH-48), Tonk Road (NH-52), and Agra Road (NH-21), driving rapid residential & warehousing growth.",
+      "citations": [
+        {
+          "label": "NHAI Highway Portal",
+          "url": "https://nhai.gov.in/"
+        },
+        {
+          "label": "JDA Jaipur",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.762,
+      "lng": 75.815,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.625,
+            26.825
+          ],
+          [
+            75.715,
+            26.768
+          ],
+          [
+            75.825,
+            26.752
+          ],
+          [
+            75.915,
+            26.798
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jpr_sitapura_convention_ppp",
+      "name": "Jaipur Exhibition & Convention Centre (PPP)",
+      "agency": "Rajasthan PPP / RIICO",
+      "sector": "PPP / Commercial",
+      "city": "Jaipur",
+      "status": "Operational / Expansion",
+      "lifecycle": "operational",
+      "cost_cr": 600.0,
+      "timeline": "PPP Anchor Hub · Sitapura Industrial & Institutional Zone",
+      "summary": "Large-scale PPP exhibition & convention facility in Sitapura anchoring commercial hospitality and institutional demand along Tonk Road.",
+      "citations": [
+        {
+          "label": "Rajasthan PPP / SPPP",
+          "url": "https://sppp.rajasthan.gov.in/"
+        },
+        {
+          "label": "RIICO Rajasthan",
+          "url": "https://riico.co.in/"
+        }
+      ],
+      "lat": 26.7845,
+      "lng": 75.8255,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8255,
+          26.7845
+        ]
+      }
+    },
+    {
+      "id": "jpr_jhotwara_khatipura_rob",
+      "name": "Jhotwara – Khatipura ROB Connector & Flyover",
+      "agency": "JDA Jaipur",
+      "sector": "Elevated Road / Flyover",
+      "city": "Jaipur",
+      "status": "DPR / Planning",
+      "lifecycle": "planned",
+      "cost_cr": 180.0,
+      "timeline": "DPR & Budget Allocation Stage",
+      "summary": "Proposed ROB connector linking Jhotwara and Khatipura to relieve railway crossing bottlenecks in West Jaipur.",
+      "citations": [
+        {
+          "label": "JDA Jaipur",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.934,
+      "lng": 75.7475,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.7475,
+          26.934
+        ]
+      }
+    },
+    {
+      "id": "jpr_amrut_bambala_stp",
+      "name": "Bambala STP & Bisalpur Water Augmentation (AMRUT 2.0)",
+      "agency": "JMC / PHED / JDA",
+      "sector": "Civic / Water / Smart City",
+      "city": "Jaipur",
+      "status": "Under Construction",
+      "lifecycle": "construction",
+      "cost_cr": 420.0,
+      "timeline": "AMRUT 2.0 Municipal Utility Expansion",
+      "summary": "Major sewage treatment and Bisalpur drinking water network expansion serving South-East Jaipur (Pratap Nagar, Jagatpura, Sanganer).",
+      "citations": [
+        {
+          "label": "AMRUT / MoHUA",
+          "url": "https://mohua.gov.in/"
+        },
+        {
+          "label": "JDA Jaipur",
+          "url": "https://jda.urban.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 26.8035,
+      "lng": 75.838,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.838,
+          26.8035
+        ]
+      }
+    },
+    {
+      "id": "udr_railway_station_redev",
+      "name": "Udaipur City Railway Station (UDZ) Mega Redevelopment",
+      "agency": "RLDA / Indian Railways (PIB)",
+      "sector": "Railways / Transit",
+      "city": "Udaipur",
+      "status": "Under Construction",
+      "lifecycle": "construction",
+      "cost_cr": 354.0,
+      "timeline": "Amrit Bharat Station Scheme · Finishing & Concourse Phase",
+      "summary": "Airport-style redevelopment featuring a 72m air concourse, secondary Tekri entry terminal, multi-level parking, and commercial plaza.",
+      "citations": [
+        {
+          "label": "PIB Station Redevelopment",
+          "url": "https://pib.gov.in/"
+        },
+        {
+          "label": "RLDA Official",
+          "url": "https://rlda.indianrailways.gov.in/"
+        }
+      ],
+      "lat": 24.5692,
+      "lng": 73.6996,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.6996,
+          24.5692
+        ]
+      }
+    },
+    {
+      "id": "udr_nh48_kherwara_elevated",
+      "name": "NH-48 Udaipur–Kherwara Elevated Corridor",
+      "agency": "NHAI / MoRTH",
+      "sector": "Highway / Ring Road",
+      "city": "Udaipur",
+      "status": "Approved / Under Execution",
+      "lifecycle": "construction",
+      "cost_cr": 363.89,
+      "timeline": "Approved by MoRTH · Udaipur–Ratanpur–Shamlaji Stretch",
+      "summary": "Elevated highway corridor at Kherwara on NH-48 (Udaipur–Ahmedabad corridor) to clear town congestion and speed up Gujarat freight/passenger transit.",
+      "citations": [
+        {
+          "label": "NHAI Projects",
+          "url": "https://nhai.gov.in/"
+        },
+        {
+          "label": "MoRTH / PIB",
+          "url": "https://morth.nic.in/"
+        }
+      ],
+      "lat": 23.9866,
+      "lng": 73.5931,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.606,
+            24.012
+          ],
+          [
+            73.5931,
+            23.9866
+          ],
+          [
+            73.582,
+            23.962
+          ]
+        ]
+      }
+    },
+    {
+      "id": "udr_nh162e_bhatewar_corridor",
+      "name": "NH-162E Nathdwara – Bhatewar Highway Upgradation (EPC)",
+      "agency": "NHAI / MoRTH",
+      "sector": "Highway / Ring Road",
+      "city": "Udaipur",
+      "status": "Under Construction",
+      "lifecycle": "construction",
+      "cost_cr": 480.0,
+      "timeline": "Active EPC Highway Upgradation",
+      "summary": "EPC highway upgradation connecting Mavli/Nathdwara belt to Bhatewar (NH-48/NH-27), boosting eastern Udaipur industrial and Dabok Airport access.",
+      "citations": [
+        {
+          "label": "NHAI Official",
+          "url": "https://nhai.gov.in/"
+        },
+        {
+          "label": "SPPP Rajasthan",
+          "url": "https://sppp.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 24.645,
+      "lng": 73.965,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.816,
+            24.925
+          ],
+          [
+            73.935,
+            24.785
+          ],
+          [
+            74.015,
+            24.618
+          ]
+        ]
+      }
+    },
+    {
+      "id": "udr_smart_city_iccc",
+      "name": "Udaipur Smart City & Municipal Mobility / ICCC Hub",
+      "agency": "Udaipur Smart City / UMC / UDA",
+      "sector": "Civic / Water / Smart City",
+      "city": "Udaipur",
+      "status": "Operational / Ongoing",
+      "lifecycle": "operational",
+      "cost_cr": 850.0,
+      "timeline": "Smart Cities Mission + UMC Civic Infra",
+      "summary": "Integrated Command & Control Centre (ICCC), smart streetscaping, heritage underground cabling, and automated traffic corridors in central Udaipur.",
+      "citations": [
+        {
+          "label": "UDA Udaipur",
+          "url": "https://www.uitudaipur.org/"
+        },
+        {
+          "label": "Smart Cities Mission",
+          "url": "https://smartcities.gov.in/"
+        }
+      ],
+      "lat": 24.5854,
+      "lng": 73.7125,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.7125,
+          24.5854
+        ]
+      }
+    },
+    {
+      "id": "udr_dabok_airport_corridor",
+      "name": "Udaipur – Dabok Airport & Kaya–Debari Bypass Link",
+      "agency": "NHAI / UDA Udaipur",
+      "sector": "Highway / Ring Road",
+      "city": "Udaipur",
+      "status": "Operational / Expansion",
+      "lifecycle": "operational",
+      "cost_cr": 620.0,
+      "timeline": "NH-27 / Airport Arterial Corridor",
+      "summary": "High-capacity airport & eastern bypass corridor via Debari and Bichdi connecting Udaipur City to Maharana Pratap Airport (Dabok).",
+      "citations": [
+        {
+          "label": "NHAI",
+          "url": "https://nhai.gov.in/"
+        },
+        {
+          "label": "UDA Udaipur",
+          "url": "https://www.uitudaipur.org/"
+        }
+      ],
+      "lat": 24.614,
+      "lng": 73.845,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.765,
+            24.595
+          ],
+          [
+            73.822,
+            24.602
+          ],
+          [
+            73.896,
+            24.6175
+          ]
+        ]
+      }
+    },
+    {
+      "id": "udr_sukher_ambamata_bypass",
+      "name": "Udaipur Northern Peripheral & Sukher–Badgaon Urban Drive",
+      "agency": "UDA Udaipur / PWD",
+      "sector": "Elevated Road / Flyover",
+      "city": "Udaipur",
+      "status": "DPR / Ongoing Works",
+      "lifecycle": "planned",
+      "cost_cr": 310.0,
+      "timeline": "Udaipur Division Road & Decongestion Package",
+      "summary": "Peripheral road widening and grade-separated junction upgrades along the Sukher–Badgaon–Amberi growth corridor (NH-58).",
+      "citations": [
+        {
+          "label": "UDA Udaipur",
+          "url": "https://www.uitudaipur.org/"
+        },
+        {
+          "label": "SPPP Rajasthan",
+          "url": "https://sppp.rajasthan.gov.in/"
+        }
+      ],
+      "lat": 24.635,
+      "lng": 73.719,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.704,
+            24.616
+          ],
+          [
+            73.719,
+            24.635
+          ],
+          [
+            73.736,
+            24.662
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaipur &amp; Udaipur Cadastral Plots (Bhu Naksha Overlay)</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261228" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Hard-set right parcel inspector panel -->
+  <aside id="inspector-panel" class="inspector-panel" aria-label="Selected parcel details">
+    <div class="inspector-head">
+      <span class="inspector-head-title">Parcel Details</span>
+      <button id="inspector-clear" class="inspector-clear hidden" type="button" title="Clear selection">Clear</button>
+    </div>
+    <div id="inspector-body" class="inspector-body">
+      <div class="inspector-empty">
+        <div class="empty-icon">▣</div>
+        <p class="empty-title">No parcel selected</p>
+        <p class="empty-sub">
+          Click any plot boundary or RERA project on the map to inspect its Khasra ID,
+          live Bhu Naksha ownership, RERA registration status, and nearby upcoming projects.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Minimal top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>Jaipur &amp; Udaipur Plots</h1>
+        <p class="subtitle">Rajdharaa Settlement Cadastral Overlay</p>
+      </div>
+    </div>
+
+    <div class="city-switch" id="city-switch" role="group" aria-label="Jump to city">
+      <button type="button" data-city="jaipur" class="active">Jaipur</button>
+      <button type="button" data-city="udaipur">Udaipur</button>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        id="khasra-search"
+        type="text"
+        placeholder="Find Khasra ID in view (e.g. 270)"
+        aria-label="Search Khasra ID in current view"
+      />
+      <button id="search-btn" type="button">Find</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="toggle-zoning-btn" class="ghost-btn" type="button" aria-pressed="false" title="Toggle Jaipur & Udaipur Master Plan Zoning Overlay">
+        Zoning: Off
+      </button>
+      <button id="toggle-controls" class="ghost-btn" type="button" aria-expanded="true">
+        Layers
+      </button>
+      <button id="info-btn" class="ghost-btn" type="button">
+        Data Source
+      </button>
+      <button id="token-btn" class="ghost-btn" type="button">
+        Mapbox Key
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating controls panel -->
+  <aside id="controls-panel" class="panel">
+    <div class="panel-section">
+      <label class="section-label">Base Map</label>
+      <div class="btn-group" id="basemap-group">
+        <button type="button" data-style="mapbox://styles/mapbox/satellite-streets-v12" class="active">Satellite</button>
+        <button type="button" data-style="mapbox://styles/mapbox/streets-v12">Streets</button>
+        <button type="button" data-style="mapbox://styles/mapbox/light-v11">Light</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <label class="section-label">Plot Style</label>
+      <div class="btn-group" id="plotstyle-group">
+        <button type="button" data-mode="bhunaksha" class="active">Bhu Naksha</button>
+        <button type="button" data-mode="outline">Outline Only</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="row-between">
+        <label class="section-label" for="opacity-slider">Plot Fill Opacity</label>
+        <span id="opacity-value" class="value-chip">58%</span>
+      </div>
+      <input id="opacity-slider" type="range" min="0" max="100" value="58" />
+    </div>
+
+    <div class="panel-section toggles">
+      <label class="checkbox-row">
+        <input id="show-labels" type="checkbox" checked />
+        <span>Show Khasra IDs</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="district-only" type="checkbox" checked />
+        <span>Jaipur &amp; Udaipur Only</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="show-rera" type="checkbox" checked />
+        <span>Show RERA Projects</span>
+        <span id="rera-count-badge" class="rera-count-badge">…</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="show-zoning" type="checkbox" />
+        <span>Show Master Plan / Zoning</span>
+        <span id="zoning-status-badge" class="zoning-status-badge">Off</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="show-govt" type="checkbox" checked />
+        <span>Show Govt Projects</span>
+        <span id="govt-count-badge" class="govt-count-badge">…</span>
+      </label>
+    </div>
+
+    <div class="panel-section govt-legend-section">
+      <div class="row-between">
+        <label class="section-label">Upcoming Govt Projects</label>
+        <span class="value-chip">Infra &amp; PPP</span>
+      </div>
+      <div class="rera-legend">
+        <span class="rera-leg-item"><i class="leg-swatch leg-govt-const"></i>Under Const. / Appr.</span>
+        <span class="rera-leg-item"><i class="leg-swatch leg-govt-plan"></i>DPR / Planning</span>
+        <span class="rera-leg-item"><i class="leg-swatch leg-govt-op"></i>Operational</span>
+      </div>
+    </div>
+
+    <div id="zoning-legend-section" class="panel-section zoning-legend-section hidden">
+      <div class="row-between">
+        <label class="section-label">Master Plan Zoning</label>
+        <span id="zoning-city-chip" class="value-chip">JDA MDP-2025</span>
+      </div>
+      <div id="zoning-live-msg" class="zoning-live-msg hidden"></div>
+      <div class="zoning-legend">
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#eab308"></i>Residential</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#a855f7"></i>Mixed</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#3b82f6"></i>Commercial</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#6366f1"></i>Industrial</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#10b981"></i>Green / Eco</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#84cc16"></i>Agri / Rural</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#ec4899"></i>Public / Inst.</span>
+        <span class="zoning-leg-item"><i class="zoning-swatch" style="background:#ef4444"></i>Road / Infra</span>
+      </div>
+    </div>
+
+    <div class="panel-section rera-legend-section">
+      <div class="row-between">
+        <label class="section-label">RERA Overlay Legend</label>
+        <span id="rera-radius-readout" class="value-chip">1 km</span>
+      </div>
+      <div class="rera-legend">
+        <span class="rera-leg-item"><i class="leg-swatch leg-upcoming"></i>Ongoing / Upcoming</span>
+        <span class="rera-leg-item"><i class="leg-swatch leg-completed"></i>Completed</span>
+        <span class="rera-leg-item"><i class="leg-swatch leg-revoked"></i>Revoked</span>
+      </div>
+      <div class="radius-pills" id="panel-radius-pills" role="group" aria-label="Nearby RERA search radius">
+        <button type="button" data-radius="500">0.5 km</button>
+        <button type="button" data-radius="1000" class="active">1 km</button>
+        <button type="button" data-radius="2000">2 km</button>
+        <button type="button" data-radius="3000">3 km</button>
+        <button type="button" data-radius="5000">5 km</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <label class="section-label" for="area-jump">Jump to Area</label>
+      <select id="area-jump">
+        <optgroup label="Jaipur District">
+          <option value="75.7873,26.9124,15.5">Central Jaipur / C-Scheme</option>
+          <option value="75.8246,26.9239,15.5">Walled City / Badi Chaupar</option>
+          <option value="75.7382,26.9114,15.5">Vaishali Nagar</option>
+          <option value="75.7647,26.8673,15.5">Mansarovar</option>
+          <option value="75.8140,26.8548,15.5">Malviya Nagar</option>
+          <option value="75.8602,26.8266,15.5">Jagatpura</option>
+          <option value="75.7924,26.8194,15.5">Sanganer</option>
+          <option value="75.8513,26.9855,15.5">Amer</option>
+          <option value="75.7448,26.9476,15.5">Jhotwara</option>
+        </optgroup>
+        <optgroup label="Udaipur District">
+          <option value="73.7125,24.5854,15.5">Udaipur City / Fateh Sagar</option>
+          <option value="73.7025,24.5520,15.5">Hiran Magri / Girwa</option>
+          <option value="73.7160,24.6330,15.5">Sukher / Badgaon</option>
+          <option value="73.5327,24.7568,15">Gogunda</option>
+          <option value="73.9630,24.7915,15">Mavli</option>
+          <option value="74.1856,24.5020,15">Bhinder</option>
+          <option value="73.4716,24.4050,15">Jhadol</option>
+          <option value="73.2045,24.3652,15">Kotra</option>
+          <option value="73.5931,23.9866,15">Kherwara</option>
+          <option value="73.6869,24.0844,15">Rishabhdeo</option>
+          <option value="73.8020,24.1380,15">Sarada (Salumber)</option>
+          <option value="74.0472,24.1353,15">Salumber</option>
+          <option value="74.2345,24.2225,15">Lasadiya (Salumber)</option>
+          <option value="73.9250,24.0450,15">Semari (Salumber)</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="panel-footer">
+      <span id="status-text">Ready</span>
+      <span id="zoom-readout">z15.5</span>
+    </div>
+  </aside>
+
+  <!-- Toast message -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Mapbox token modal -->
+  <div id="token-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Enter Mapbox Public Access Token</h2>
+      <p>
+        Paste your Mapbox public token (starts with <code>pk.</code>). It is stored
+        only in your browser's <code>localStorage</code> and never sent anywhere else.
+      </p>
+      <form id="token-form">
+        <input
+          id="token-input"
+          type="text"
+          placeholder="pk.eyJ1Ijoi..."
+          autocomplete="off"
+          required
+        />
+        <div class="modal-actions">
+          <button id="token-clear" type="button" class="secondary-btn">Clear Saved</button>
+          <button type="submit" class="primary-btn">Load Map</button>
+        </div>
+      </form>
+      <p class="modal-hint">
+        Get a free public token from your Mapbox account at
+        <a href="https://account.mapbox.com/access-tokens/" target="_blank" rel="noopener">account.mapbox.com/access-tokens</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Data source info modal -->
+  <div id="info-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="row-between">
+        <h2>Data Source &amp; Notes</h2>
+        <button id="info-close" type="button" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="info-body">
+        <p>
+          <strong>Cadastral Layer:</strong> <code>Rajdharaa_RJ_Cadastrals</code>
+          served as Mapbox Vector Tiles (<code>.pbf</code>, zoom 0–15, overzoomed up to 20).
+        </p>
+        <p>
+          <strong>Tile Endpoint:</strong><br />
+          <code>https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/rajdharaa/{z}/{x}/{y}.pbf</code>
+        </p>
+        <p>
+          <strong>Original Source:</strong> Rajdharaa Rajasthan Settlement Department
+          (<code>gis.rajasthan.gov.in</code>), archived and published by
+          <a href="https://github.com/ramSeraph/indian_cadastrals/releases/tag/rajasthan" target="_blank" rel="noopener">ramSeraph/indian_cadastrals</a>
+          (CC0 1.0; attribution to DataMeet &amp; Rajdharaa / Settlement Dept., Govt. of Rajasthan).
+        </p>
+        <p>
+          <strong>Ownership Lookup:</strong> Click any parcel to fetch live owner
+          names, Khata number, and official area via <code>server.py</code> (reusing
+          <code>pipeline/khasra_owner.py</code> against Bhu Naksha Rajasthan).
+          Udaipur (and pre-split Salumber) 19-digit <code>BHUCODE</code>s resolve directly;
+          Jaipur villages match via <code>VILL_CODE_NIC</code>, and municipal
+          <code>M CORP.</code> pockets auto-resolve by fingerprinting sibling Khasra IDs
+          and areas against Bhu Naksha villages.
+        </p>
+        <p>
+          <strong>RERA Projects Layer:</strong> Official registered RERA project boundaries
+          and project locations are loaded from Rajdharaa RERA GIS
+          (<code>gisprod.rajasthan.gov.in</code>) and enriched live from the Rajasthan RERA
+          Registry (<a href="https://rera.rajasthan.gov.in/" target="_blank" rel="noopener">rera.rajasthan.gov.in</a>)
+          via <code>server.py</code> (cached locally for 24h in <code>pipeline/rera_cache.json</code>).
+        </p>
+        <p>
+          <strong>Master Plan / Zoning Layer:</strong> Jaipur MDP-2025 (32 land-use categories)
+          and Udaipur Master Plan layers are queried from Rajdharaa GIS
+          (<code>gisprod.rajasthan.gov.in</code>) via <code>server.py</code> and cached by spatial cell
+          in <code>pipeline/zoning_cache/</code>.
+        </p>
+        <p>
+          <strong>Upcoming Govt Projects &amp; DLC Min Rate:</strong> Major public
+          infrastructure corridors and hubs (JDA, UDA/Smart City, NHAI, RMRCL Metro,
+          RLDA Railways, Rajasthan PPP / SPPP) are mapped with multi-source citations
+          in <code>pipeline/govt_projects.json</code>. DLC minimum circle rates link
+          to Rajasthan GIS DLCInfo and e-Panjiyan e-Value.
+        </p>
+        <p>
+          <strong>Important Caveat:</strong> The public Rajasthan snapshot contains
+          30.29M of 42.68M records (last modified April 2026) and is <em>not</em> a live
+          official feed from Bhu Naksha / Apna Khata. Always verify legal ownership,
+          boundaries, and plot area on
+          <a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">bhunaksha.rajasthan.gov.in</a>
+          and Apna Khata before making decisions.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
+  <script src="app.js?v=20261228"></script>
+</body>
+</html>
